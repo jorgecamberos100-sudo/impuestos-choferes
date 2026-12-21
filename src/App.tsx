@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import ChatMiVolante from './components/ChatMiVolante';
+import ChatMiVolante, { type DatosChat } from './components/ChatMiVolante';
 import CalculadoraRetenciones from './components/CalculadoraRetenciones';
 import ComparadorEsquemas from './components/ComparadorEsquemas';
-import { LEYENDA_ESTIMACION, VIGENCIA_TEXTO } from './lib/tasas';
+import { LEYENDA_ESTIMACION } from './lib/tasas';
 
 type Vista = 'chat' | 'calculadora' | 'comparador';
 
@@ -64,6 +64,7 @@ function BotonVolver({ alVolver }: { alVolver: () => void }) {
 
 export default function App() {
   const [vista, setVista] = useState<Vista>('chat');
+  const [datos, setDatos] = useState<DatosChat>({ ingreso: null, gasolina: null, conRFC: true });
   const volver = () => setVista('chat');
 
   return (
@@ -89,8 +90,14 @@ export default function App() {
       <main className="flex-1 min-h-0 flex flex-col">
         <div className={vista === 'chat' ? 'flex flex-col flex-1 min-h-0' : 'hidden'}>
           <ChatMiVolante
-            onVerDesglose={() => setVista('calculadora')}
-            onVerComparacion={() => setVista('comparador')}
+            onVerDesglose={(d) => {
+              setDatos(d);
+              setVista('calculadora');
+            }}
+            onVerComparacion={(d) => {
+              setDatos(d);
+              setVista('comparador');
+            }}
           />
         </div>
 
@@ -101,7 +108,11 @@ export default function App() {
                 <BotonVolver alVolver={volver} />
               </div>
               <div className="mt-2">
-                {vista === 'calculadora' ? <CalculadoraRetenciones /> : <ComparadorEsquemas />}
+                {vista === 'calculadora' ? (
+                  <CalculadoraRetenciones ingresoInicial={datos.ingreso} conRFCInicial={datos.conRFC} />
+                ) : (
+                  <ComparadorEsquemas ingresoInicial={datos.ingreso} gasolinaInicial={datos.gasolina} />
+                )}
               </div>
               <div className="mt-6">
                 <BotonVolver alVolver={volver} />
@@ -116,7 +127,7 @@ export default function App() {
         style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 6px)' }}
       >
         <p className="text-[10px] leading-snug text-[#9CA3AF]">
-          {VIGENCIA_TEXTO} · {LEYENDA_ESTIMACION}
+          {LEYENDA_ESTIMACION}
         </p>
       </footer>
     </div>

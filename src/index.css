@@ -31,47 +31,21 @@ body {
   color: var(--texto);
 }
 
+/* Tamaño 16px en campos de texto: evita el zoom automático en iPhone.
+   Botones y campos se estilizan con sus propias clases. */
 input,
 select,
-textarea,
+textarea {
+  font-family: inherit;
+  font-size: 16px;
+}
+
 button {
   font-family: inherit;
-  font-size: 16px; /* evita el zoom automático en iOS */
-}
-
-input,
-select {
-  background-color: var(--superficie);
-  color: var(--texto);
-  border: 1px solid var(--borde);
-  border-radius: 0.75rem;
-  padding: 0.75rem 1rem;
-  width: 100%;
-  outline: none;
-}
-
-input:focus,
-select:focus {
-  border-color: var(--acento);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
-}
-
-button {
-  background-color: var(--acento);
-  color: #ffffff;
-  border: none;
-  border-radius: 9999px;
-  padding: 0.75rem 1.5rem;
-  font-weight: 600;
   cursor: pointer;
 }
 
-button:hover {
-  filter: brightness(1.1);
-}
-
 button:disabled {
-  opacity: 0.5;
   cursor: not-allowed;
 }
 

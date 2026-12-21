@@ -144,11 +144,16 @@ function Fila({
   );
 }
 
-export default function CalculadoraRetenciones() {
+interface PropsCalculadora {
+  ingresoInicial?: number | null;
+  conRFCInicial?: boolean;
+}
+
+export default function CalculadoraRetenciones({ ingresoInicial = null, conRFCInicial = true }: PropsCalculadora) {
   const id = useId();
-  const [ingreso, setIngreso] = useState<string>('15000');
+  const [ingreso, setIngreso] = useState<string>(ingresoInicial !== null ? String(ingresoInicial) : '15000');
   const [plataforma, setPlataforma] = useState<string>(PLATAFORMAS[0] ?? 'Uber');
-  const [conRFC, setConRFC] = useState<boolean>(true);
+  const [conRFC, setConRFC] = useState<boolean>(conRFCInicial);
 
   const ingresoNumero = useMemo(() => ingresoValido(ingreso), [ingreso]);
 

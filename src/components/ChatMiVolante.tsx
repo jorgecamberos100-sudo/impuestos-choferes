@@ -427,9 +427,15 @@ function MenuAdjuntos({
   );
 }
 
+export interface DatosChat {
+  ingreso: number | null;
+  gasolina: number | null;
+  conRFC: boolean;
+}
+
 interface PropsChat {
-  onVerDesglose: () => void;
-  onVerComparacion: () => void;
+  onVerDesglose: (d: DatosChat) => void;
+  onVerComparacion: (d: DatosChat) => void;
 }
 
 export default function ChatMiVolante({ onVerDesglose, onVerComparacion }: PropsChat) {
@@ -635,8 +641,10 @@ export default function ChatMiVolante({ onVerDesglose, onVerComparacion }: Props
   };
 
   const alAccion = (accion: Accion) => {
-    if (accion === 'desglose') onVerDesglose();
-    else if (accion === 'comparacion') onVerComparacion();
+    const d = datosRef.current;
+    const datos: DatosChat = { ingreso: d.ultimoIngreso, gasolina: d.ultimaGasolina, conRFC: d.conRFC };
+    if (accion === 'desglose') onVerDesglose(datos);
+    else if (accion === 'comparacion') onVerComparacion(datos);
     else if (accion === 'comparar') enviar('¿Definitivo o provisional?');
     else if (accion === 'registroRFC') enviar('¿Cómo registro mi RFC?');
     else enviar('Tengo RFC');

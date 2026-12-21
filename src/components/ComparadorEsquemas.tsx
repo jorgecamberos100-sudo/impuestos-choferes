@@ -543,10 +543,17 @@ function ResultadosComparador({
   );
 }
 
-export default function ComparadorEsquemas() {
+interface PropsComparador {
+  ingresoInicial?: number | null;
+  gasolinaInicial?: number | null;
+}
+
+export default function ComparadorEsquemas({ ingresoInicial = null, gasolinaInicial = null }: PropsComparador) {
   const id = useId();
-  const [ingreso, setIngreso] = useState<string>('15000');
-  const [gasolina, setGasolina] = useState<string>('4000');
+  const [ingreso, setIngreso] = useState<string>(ingresoInicial !== null ? String(ingresoInicial) : '15000');
+  const [gasolina, setGasolina] = useState<string>(
+    gasolinaInicial !== null ? String(gasolinaInicial) : ingresoInicial !== null ? '' : '4000',
+  );
   const [conCFDI, setConCFDI] = useState<boolean>(true);
 
   const ingresoNumero = useMemo(() => ingresoValido(ingreso), [ingreso]);
