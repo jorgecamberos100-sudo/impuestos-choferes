@@ -57,7 +57,7 @@ describe('calcularRetenciones', () => {
   });
 });
 
-describe('isrSegunTarifa (caso 7: tarifa mensual 2026, art. 96 LISR)', () => {
+describe('isrSegunTarifa (caso 7: tarifa mensual 2026-2027, art. 96 LISR)', () => {
   it('base 9,482.76 → ISR 672.74', () => {
     expect(isrSegunTarifa(9482.76)).toBeCloseTo(672.74, 1);
   });

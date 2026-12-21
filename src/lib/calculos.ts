@@ -5,7 +5,7 @@ import {
   IVA_RETENIDO_CON_RFC,
   IVA_SIN_RFC,
   UMBRAL_DEFINITIVO_ANUAL,
-  TARIFA_ISR_MENSUAL_2026,
+  TARIFA_ISR_MENSUAL,
 } from './tasas';
 
 /**
@@ -58,14 +58,14 @@ export function calcularRetenciones(args: {
 
 /**
  * Calcula el ISR causado según la tarifa mensual del art. 96 LISR
- * (Anexo 8 RMF 2026), dado un ingreso base gravable.
+ * (Anexo 8 RMF 2026, sin cambio en 2027), dado un ingreso base gravable.
  *
  * Si baseGravable <= 0, devuelve 0.
  */
 export function isrSegunTarifa(baseGravable: number): number {
   if (baseGravable <= 0) return 0;
 
-  for (const tramo of TARIFA_ISR_MENSUAL_2026) {
+  for (const tramo of TARIFA_ISR_MENSUAL) {
     const dentro =
       baseGravable >= tramo.limiteInferior &&
       (tramo.limiteSuperior === Infinity || baseGravable <= tramo.limiteSuperior);
