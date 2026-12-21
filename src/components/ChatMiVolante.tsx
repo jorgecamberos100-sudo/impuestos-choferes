@@ -106,7 +106,7 @@ function tarjetaIngreso(ingreso: number, d: Datos, explicitoRFC: boolean): Mensa
     return msgTarjeta({
       etiqueta: explicitoRFC ? 'Con RFC te depositan' : 'Te depositan',
       valor: fmt(c.deposito),
-      linea: `Te retuvieron ${fmt(retenido)}`,
+      linea: explicitoRFC ? `Te retuvieron ${fmt(retenido)}` : `Con RFC te retuvieron ${fmt(retenido)}`,
       boton: { texto: 'Ver el desglose', accion: 'desglose' },
     });
   }
@@ -266,7 +266,7 @@ function TarjetaRespuesta({ t, alAccion }: { t: Tarjeta; alAccion: (a: Accion) =
         <button
           type="button"
           onClick={() => alAccion(boton.accion)}
-          className="mt-3 w-full h-11 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] active:scale-[0.98] transition text-white text-sm font-semibold"
+          className="mt-3 w-full h-11 px-5 whitespace-nowrap rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] active:scale-[0.98] transition text-white text-sm font-semibold"
         >
           {boton.texto}
         </button>
@@ -519,7 +519,12 @@ export default function ChatMiVolante({ onVerDesglose, onVerComparacion }: Props
     }
     const diferencia = r.definitivo.total - r.provisional.totalPorPagar;
     if (diferencia > 0.005) {
-      return msgTarjeta({ etiqueta: 'El provisional te ahorra', valor: fmt(diferencia), linea: 'al mes', boton: ver });
+      return msgTarjeta({
+        etiqueta: 'El provisional te ahorra',
+        valor: fmt(diferencia),
+        linea: 'al mes, si tu gasolina tiene factura',
+        boton: ver,
+      });
     }
     if (diferencia < -0.005) {
       return msgTarjeta({ etiqueta: 'El definitivo te ahorra', valor: fmt(-diferencia), linea: 'al mes', boton: ver });
